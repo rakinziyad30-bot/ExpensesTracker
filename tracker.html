@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="tracker.css">
+</head>
+<body>
+    <main class="container">
+        <!-- LEFT SIDE -->
+        <section class="sidebar">
+            <header>
+                <h1>💸 Expense Tracker</h1>
+                <p>Track your income and expenses easily.</p>
+            </header>
+            <div class="card balance-card">
+                <h3>Current Balance</h3>
+                <h2 id="balance">Rp 0</h2>
+            </div>
+            <div class="card form-card">
+                <h3>Add New Transaction</h3>
+                <label for="desc">Description</label>
+                <input type="text" id="desc" placeholder="e.g. Salary, Coffee, Transport">
+                <label for="date">Date</label>
+                <input type="date" id="date">
+                <label for="nom">Amount</label>
+                <input type="number" id="nom" placeholder="Enter amount">
+                <div class="button-group">
+                    <button onclick="totalIn()" class="income-btn">
+                        + Income
+                    </button>
+
+                    <button onclick="totalEx()" class="expense-btn">
+                        - Expense
+                    </button>
+                </div>
+            </div>
+
+            <div class="card summary-card">
+                <h3>Summary</h3>
+                <div class="summary-row">
+                    <span>Total Income</span>
+                    <strong id="income">Rp 0</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Total Expense</span>
+                    <strong id="expenses">Rp 0</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT SIDE -->
+        <section class="content">
+            <div class="card history-card">
+                <div class="history-header">
+                        <h2>Transaction History</h2>
+                            <div class="header-actions">
+                            <span class="badge">
+                            <span id="transactionCount">0</span>
+                            Transactions
+                            </span>
+                
+                                <button onclick="clearHistory()" class="clear-btn">
+                                Clear History
+                                </button>
+
+                            <button class="logout-btn" onclick="logout()">
+                            Logout
+                            </button>
+                            </div>
+                    </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Type</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history">
+                        <!-- JS will insert rows here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <script src="tracker.js"></script>
+
+</body>
+</html>
